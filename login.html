@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Login - QA Test Site</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>QA Test Site</h1>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="login.html">Login</a>
+      <a href="products.html">Products</a>
+    </nav>
+  </header>
+  <main>
+    <h2>Login</h2>
+    <form id="login-form">
+      <label>Email <input id="email" type="email" required></label>
+      <label>Password <input id="password" type="password" required></label>
+      <button id="submit" type="submit">Log in</button>
+    </form>
+    <p id="message" role="alert"></p>
+  </main>
+  <script>
+    // Fake login for practice only. Test credentials are in the QA profile by reference, not here.
+    document.getElementById('login-form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var ok = document.getElementById('email').value === 'tester@example.com' &&
+               document.getElementById('password').value === 'practice-only';
+      document.getElementById('message').textContent = ok ? 'Welcome back, tester!' : 'Invalid email or password.';
+    });
+  </script>
+</body>
+</html>
